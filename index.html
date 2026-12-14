@@ -249,7 +249,7 @@ const fixUrl=s=>/^https?:\/\//i.test(s)?s:'https://'+s;
 function openForShare(u){
   window.open(fixUrl(u),'_blank');
   sys('Сайт открыт в новой вкладке. Включи там фильм, вернись сюда и нажми «Показать вкладку с фильмом» — выбери ту вкладку и галочку «Поделиться звуком».');
-  $('empty').innerHTML='<div><b>Шаг 2</b>Включи фильм в новой вкладке, вернись сюда и нажми красную кнопку «Показать вкладку с фильмом» внизу.</div>';
+  $('empty').innerHTML='<div><b>Фильм открыт в соседней вкладке</b>Включи его там, вернись сюда и нажми:<br><br><button class="pri" id="bigShare" style="min-height:56px;font-size:18px;padding:0 28px">Показать фильм</button><br><br><small>В окне выбери эту вкладку и включи «Поделиться звуком вкладки»</small></div>';const bs=$('bigShare');if(bs)bs.onclick=()=>$('shareBtn').click();
   if(canShare)$('shareBtn').classList.add('pulse');
 }
 $('searchForm').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;
@@ -265,7 +265,7 @@ if(!canShare){$('shareBtn').disabled=true;$('shareBtn').textContent='Показ 
 $('shareBtn').onclick=async()=>{
   if(screenStream){stopShare();return}
   try{
-    screenStream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30,width:{ideal:1920}},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},preferCurrentTab:false,selfBrowserSurface:'exclude',systemAudio:'include',surfaceSwitching:'include'});
+    screenStream=await navigator.mediaDevices.getDisplayMedia({video:{displaySurface:'browser',frameRate:30,width:{ideal:1920}},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},preferCurrentTab:false,selfBrowserSurface:'exclude',systemAudio:'include',surfaceSwitching:'include'});
   }catch(e){return}
   if(!screenStream.getAudioTracks().length)sys('Внимание: звук не захвачен. Выбери «Вкладка Chrome» и включи «Поделиться звуком».');
   screenStream.getVideoTracks()[0].onended=stopShare;
