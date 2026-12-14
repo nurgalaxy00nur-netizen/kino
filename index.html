@@ -25,6 +25,8 @@ input{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line)
 </style>
 </head>
 <body>
+
+
 <style>
 #room{min-height:100vh;display:grid;grid-template-rows:auto 1fr}
 header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
@@ -38,13 +40,14 @@ header h2 span{color:var(--acc)}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="room">
-<header>
-<h2>Кино <span>вдвоём</span></h2>
-<span class="pill"><span class="dot" id="dot"></span><span id="statusTxt">Подключаемся…</span></span>
-<button id="copyBtn">Скопировать ссылку</button>
-<a id="waBtn" class="pill" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:none">WhatsApp</a>
-</header>
-<div class="main">
+  <header>
+    <h2>Кино <span>вдвоём</span></h2>
+    <span class="pill"><span class="dot" id="dot"></span><span id="statusTxt">Подключаемся…</span></span>
+    <button id="copyBtn">Скопировать ссылку</button>
+    <a id="waBtn" class="pill" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:none">WhatsApp</a>
+  </header>
+  <div class="main">
+
 <style>
 .stagewrap{display:grid;gap:10px;align-content:start}
 .search{display:flex;gap:8px;flex-wrap:wrap}
@@ -62,33 +65,36 @@ header h2 span{color:var(--acc)}
 .tools{display:flex;gap:8px;flex-wrap:wrap}
 .tools button{flex:1 1 auto}
 #shareBtn.live{background:var(--acc);color:#fff}
+#shareBtn.pulse{background:var(--acc);color:#fff;animation:pl 1.2s ease-in-out infinite}
+@keyframes pl{50%{box-shadow:0 0 0 8px #e8384f55}}
 .hint{font-size:14px;color:var(--mute);margin:0}
 </style>
-<div class="stagewrap">
-<form class="search" id="searchForm">
-<input id="q" placeholder="Найти фильм в Google…" enterkeyhint="search">
-<button class="pri" type="submit">Google</button>
-<button type="button" id="ytSearch">YouTube</button>
-</form>
-<form class="search" id="linkForm">
-<input id="link" placeholder="Вставь ссылку на YouTube или .mp4 — включится у обоих синхронно">
-<button type="submit">Включить</button>
-</form>
-<div id="stage">
-<div id="empty"><div><b>Экран пуст</b>Найди фильм в Google, открой его в соседней вкладке и нажми «Показать вкладку с фильмом». Или вставь ссылку на YouTube.</div></div>
-<video id="screenV" class="hide" playsinline autoplay></video>
-<video id="fileV" class="hide" playsinline controls></video>
-<div id="ytBox" class="hide"><div id="yt"></div></div>
-<button id="tapSound" class="pri hide">Нажми, чтобы включить звук</button>
-<div id="floaters"></div>
-</div>
-<div class="tools">
-<button id="shareBtn">Показать вкладку с фильмом</button>
-<button id="fsBtn">На весь экран</button>
-<button id="clearBtn">Убрать с экрана</button>
-</div>
-<p class="hint" id="shareHint">В окне выбора открой вкладку «Вкладка Chrome» и поставь галочку «Поделиться звуком», тогда фильм будет со звуком.</p>
-</div>
+    <div class="stagewrap">
+      <form class="search" id="searchForm">
+        <input id="q" placeholder="Название фильма или ссылка на сайт" enterkeyhint="search">
+        <button class="pri" type="submit">Google</button>
+        <button type="button" id="ytSearch">YouTube</button>
+      </form>
+      <form class="search" id="linkForm">
+        <input id="link" placeholder="Ссылка на YouTube — включится у обоих сразу">
+        <button type="submit">Включить</button>
+      </form>
+      <div id="stage">
+        <div id="empty"><div><b>Экран пуст</b>Найди фильм в Google, открой его в соседней вкладке и нажми «Показать вкладку с фильмом». Или вставь ссылку на YouTube.</div></div>
+        <video id="screenV" class="hide" playsinline autoplay></video>
+        <video id="fileV" class="hide" playsinline controls></video>
+        <div id="ytBox" class="hide"><div id="yt"></div></div>
+        <button id="tapSound" class="pri hide">Нажми, чтобы включить звук</button>
+        <div id="floaters"></div>
+      </div>
+      <div class="tools">
+        <button id="shareBtn">Показать вкладку с фильмом</button>
+        <button id="fsBtn">На весь экран</button>
+        <button id="clearBtn">Убрать с экрана</button>
+      </div>
+      <p class="hint" id="shareHint">В окне выбора открой вкладку «Вкладка Chrome» и поставь галочку «Поделиться звуком», тогда фильм будет со звуком.</p>
+    </div>
+
 <style>
 aside{display:grid;grid-template-rows:auto auto minmax(260px,1fr);gap:10px;min-height:0}
 .cams{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -110,109 +116,114 @@ aside{display:grid;grid-template-rows:auto auto minmax(260px,1fr);gap:10px;min-h
 .reacts button{flex:1;background:transparent;font-size:22px;padding:0}
 #chatForm{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
 </style>
-<aside>
-<div class="cams">
-<div class="cam"><video id="rv" playsinline autoplay></video><span id="rName">Собеседник</span></div>
-<div class="cam"><video id="lv" playsinline autoplay muted></video><span>Ты</span></div>
-</div>
-<div class="ctrl">
-<button id="micBtn">Микрофон</button>
-<button id="camBtn">Камера</button>
-<button id="leaveBtn">Выйти</button>
-</div>
-<div class="chat">
-<div id="msgs" aria-live="polite"></div>
-<div class="reacts" id="reacts"></div>
-<form id="chatForm"><input id="msgIn" placeholder="Сообщение…" autocomplete="off" enterkeyhint="send"><button class="pri" type="submit">➤</button></form>
-</div>
-</aside>
-</div>
+    <aside>
+      <div class="cams">
+        <div class="cam"><video id="rv" playsinline autoplay></video><span id="rName">Собеседник</span></div>
+        <div class="cam"><video id="lv" playsinline autoplay muted></video><span>Ты</span></div>
+      </div>
+      <div class="ctrl">
+        <button id="micBtn">Микрофон</button>
+        <button id="camBtn">Камера</button>
+        <button id="leaveBtn">Выйти</button>
+      </div>
+      <div class="chat">
+        <div id="msgs" aria-live="polite"></div>
+        <div class="reacts" id="reacts"></div>
+        <form id="chatForm"><input id="msgIn" placeholder="Сообщение…" autocomplete="off" enterkeyhint="send"><button class="pri" type="submit">➤</button></form>
+      </div>
+    </aside>
+  </div>
 </section>
+
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const PREFIX='kinovdvoem-';
 const ICE={iceServers:[
-{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']},
-{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}
+  {urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']},
+  {urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}
 ]};
 let peer,conn,remoteId,camStream,screenStream,screenCall,camCall,isHost,partner='Собеседник';
 let mode=null,cur=null,ytPlayer=null,ytReady=null,quiet=0;
+
 // ---------- комната на двоих: первый открывший ждёт, второй подключается ----------
 const ROOM='kinovdvoem-0d905815aeee9933';
 async function getCam(){
-try{return await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:{echoCancellation:true,noiseSuppression:true}})}
-catch(e){try{return await navigator.mediaDevices.getUserMedia({audio:true})}catch(e2){return null}}
+  try{return await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:{echoCancellation:true,noiseSuppression:true}})}
+  catch(e){try{return await navigator.mediaDevices.getUserMedia({audio:true})}catch(e2){return null}}
 }
 function blankStream(){const c=document.createElement('canvas');c.width=2;c.height=2;c.getContext('2d').fillRect(0,0,2,2);return c.captureStream(1)}
 function status(t){$('statusTxt').textContent=t}
 function link(){return location.href.split('#')[0]}
 $('waBtn').href='https://wa.me/?text='+encodeURIComponent('Заходи смотреть кино: '+link());
+
 function makePeer(id){
-const p=id?new Peer(id,{config:ICE,debug:1}):new Peer({config:ICE,debug:1});
-p.on('connection',c=>{if(conn&&conn.open){c.close();return}setupConn(c)});
-p.on('call',call=>{
-if(call.metadata&&call.metadata.kind==='screen'){
-call.answer();call.on('stream',s=>showScreen(s,false));call.on('close',()=>{if(mode==='screen')clearStage(false)});
-}else{
-call.answer(camStream||blankStream());camCall=call;call.on('stream',s=>{$('rv').srcObject=s;playSafe($('rv'))});
-}
-});
-p.on('disconnected',()=>{if(!p.destroyed)try{p.reconnect()}catch(e){}});
-return p;
+  const p=id?new Peer(id,{config:ICE,debug:1}):new Peer({config:ICE,debug:1});
+  p.on('connection',c=>{if(conn&&conn.open){c.close();return}setupConn(c)});
+  p.on('call',call=>{
+    if(call.metadata&&call.metadata.kind==='screen'){
+      call.answer();call.on('stream',s=>showScreen(s,false));call.on('close',()=>{if(mode==='screen')clearStage(false)});
+    }else{
+      call.answer(camStream||blankStream());camCall=call;call.on('stream',s=>{$('rv').srcObject=s;playSafe($('rv'))});
+    }
+  });
+  p.on('disconnected',()=>{if(!p.destroyed)try{p.reconnect()}catch(e){}});
+  return p;
 }
 function boot(){
-isHost=true;peer=makePeer(ROOM);
-peer.on('open',()=>{if(!conn)status('Ждём второго… отправь ссылку')});
-peer.on('error',e=>{
-if(e.type==='unavailable-id'){peer.destroy();asGuest()}
-else if(e.type==='network'||e.type==='server-error'||e.type==='socket-error'){status('Нет связи, пробуем ещё…');peer.destroy();setTimeout(boot,4000)}
-else console.warn(e);
-});
+  isHost=true;peer=makePeer(ROOM);
+  peer.on('open',()=>{if(!conn)status('Ждём второго… отправь ссылку')});
+  peer.on('error',e=>{
+    if(e.type==='unavailable-id'){peer.destroy();asGuest()}
+    else if(e.type==='network'||e.type==='server-error'||e.type==='socket-error'){status('Нет связи, пробуем ещё…');peer.destroy();setTimeout(boot,4000)}
+    else console.warn(e);
+  });
 }
 function asGuest(){
-isHost=false;peer=makePeer();
-peer.on('open',()=>{status('Подключаемся…');remoteId=ROOM;setupConn(peer.connect(ROOM,{reliable:true}))});
-peer.on('error',e=>{
-if(e.type==='peer-unavailable'){peer.destroy();setTimeout(boot,2500)}
-else if(e.type==='network'||e.type==='server-error'||e.type==='socket-error'){peer.destroy();setTimeout(boot,4000)}
-else console.warn(e);
-});
+  isHost=false;peer=makePeer();
+  peer.on('open',()=>{status('Подключаемся…');remoteId=ROOM;setupConn(peer.connect(ROOM,{reliable:true}))});
+  peer.on('error',e=>{
+    if(e.type==='peer-unavailable'){peer.destroy();setTimeout(boot,2500)}
+    else if(e.type==='network'||e.type==='server-error'||e.type==='socket-error'){peer.destroy();setTimeout(boot,4000)}
+    else console.warn(e);
+  });
 }
 (async()=>{
-camStream=await getCam();
-if(camStream)$('lv').srcObject=camStream;else sys('Камера и микрофон не разрешены — можно смотреть и писать в чат');
-boot();
+  camStream=await getCam();
+  if(camStream)$('lv').srcObject=camStream;else sys('Камера и микрофон не разрешены — можно смотреть и писать в чат');
+  boot();
 })();
 function setupConn(c){
-conn=c;remoteId=c.peer;
-c.on('open',()=>{
-setOnline(true);
-if(!isHost){camCall=peer.call(remoteId,camStream||blankStream(),{metadata:{kind:'cam'}});camCall.on('stream',s=>{$('rv').srcObject=s;playSafe($('rv'))})}
-if(screenStream)callScreen();
-if(isHost&&cur)send({t:'load',src:cur,time:curTime(),playing:isPlaying()});
-});
-c.on('data',onData);
-c.on('close',()=>{setOnline(false);sys('Собеседник вышел');$('rv').srcObject=null;if(mode==='screen'&&!screenStream)clearStage(false);conn=null;if(!isHost){peer.destroy();setTimeout(boot,1500)}});
+  conn=c;remoteId=c.peer;
+  c.on('open',()=>{
+    setOnline(true);
+    if(!isHost){camCall=peer.call(remoteId,camStream||blankStream(),{metadata:{kind:'cam'}});camCall.on('stream',s=>{$('rv').srcObject=s;playSafe($('rv'))})}
+    if(screenStream)callScreen();
+    if(isHost&&cur)send({t:'load',src:cur,time:curTime(),playing:isPlaying()});
+  });
+  c.on('data',onData);
+  c.on('close',()=>{setOnline(false);sys('Собеседник вышел');$('rv').srcObject=null;if(mode==='screen'&&!screenStream)clearStage(false);conn=null;if(!isHost){peer.destroy();setTimeout(boot,1500)}});
 }
 function setOnline(on){$('dot').classList.toggle('on',on);status(on?'Вы вместе в комнате':'Ждём второго… отправь ссылку');if(on)sys('Собеседник подключился')}
 const send=m=>{if(conn&&conn.open)conn.send(m)};
+
 function onData(m){
-if(!m||!m.t)return;
-if(m.t==='msg')addMsg(partner,m.text,false);
-else if(m.t==='react')floatEmoji(m.e);
-else if(m.t==='load')loadMedia(m.src,false,m.time,m.playing);
-else if(m.t==='play'||m.t==='pause')applyRemote(m);
-else if(m.t==='stopshare'||m.t==='clear'){if(mode==='screen'||m.t==='clear')clearStage(false)}
+  if(!m||!m.t)return;
+  if(m.t==='msg')addMsg(partner,m.text,false);
+  else if(m.t==='react')floatEmoji(m.e);
+  else if(m.t==='load')loadMedia(m.src,false,m.time,m.playing);
+  else if(m.t==='play'||m.t==='pause')applyRemote(m);
+  else if(m.t==='stopshare'||m.t==='clear'){if(mode==='screen'||m.t==='clear')clearStage(false)}
 }
+
 // ---------- chat ----------
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function addMsg(who,text,me){
-const d=document.createElement('div');d.className='m'+(me?' me':'');
-const t=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
-d.innerHTML='<small>'+esc(me?'Ты':who)+' · '+t+'</small>'+esc(text);
-$('msgs').append(d);$('msgs').scrollTop=1e9;
+  const d=document.createElement('div');d.className='m'+(me?' me':'');
+  const t=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+  d.innerHTML='<small>'+esc(me?'Ты':who)+' · '+t+'</small>'+esc(text);
+  $('msgs').append(d);$('msgs').scrollTop=1e9;
 }
 function sys(t){const d=document.createElement('div');d.className='sys';d.textContent=t;$('msgs').append(d);$('msgs').scrollTop=1e9}
 $('chatForm').onsubmit=e=>{e.preventDefault();const v=$('msgIn').value.trim();if(!v)return;addMsg('',v,true);send({t:'msg',text:v});$('msgIn').value=''};
@@ -220,61 +231,78 @@ const EM=['❤️','😂','😮','😢','🔥','👏'];
 $('reacts').innerHTML=EM.map(e=>'<button type="button" aria-label="Реакция">'+e+'</button>').join('');
 $('reacts').onclick=e=>{const b=e.target.closest('button');if(!b)return;floatEmoji(b.textContent);send({t:'react',e:b.textContent})};
 function floatEmoji(e){if(!EM.includes(e))return;const s=document.createElement('span');s.className='fl';s.textContent=e;s.style.left=(10+Math.random()*80)+'%';$('floaters').append(s);setTimeout(()=>s.remove(),2500)}
+
 // ---------- media buttons ----------
 $('micBtn').onclick=()=>{if(!camStream)return;const t=camStream.getAudioTracks();t.forEach(x=>x.enabled=!x.enabled);$('micBtn').classList.toggle('off',t[0]&&!t[0].enabled);$('micBtn').textContent=t[0]&&!t[0].enabled?'Микрофон выкл':'Микрофон'};
 $('camBtn').onclick=()=>{if(!camStream)return;const t=camStream.getVideoTracks();t.forEach(x=>x.enabled=!x.enabled);$('camBtn').classList.toggle('off',t[0]&&!t[0].enabled);$('camBtn').textContent=t[0]&&!t[0].enabled?'Камера выкл':'Камера'};
 $('leaveBtn').onclick=()=>{try{stopShare();conn&&conn.close();peer&&peer.destroy();camStream&&camStream.getTracks().forEach(t=>t.stop())}catch(e){}document.body.innerHTML='<p style="padding:40px;text-align:center">Ты вышел. Обнови страницу, чтобы вернуться.</p>'};
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(link());$('copyBtn').textContent='Скопировано ✓'}catch(e){$('copyBtn').textContent=link()}setTimeout(()=>$('copyBtn').textContent='Скопировать ссылку',2500)};
 $('fsBtn').onclick=()=>{const s=$('stage');const v=mode==='file'?$('fileV'):mode==='screen'?$('screenV'):null;
-try{if(s.requestFullscreen)s.requestFullscreen();else if(s.webkitRequestFullscreen)s.webkitRequestFullscreen();else if(v&&v.webkitEnterFullscreen)v.webkitEnterFullscreen()}catch(e){}};
+  try{if(s.requestFullscreen)s.requestFullscreen();else if(s.webkitRequestFullscreen)s.webkitRequestFullscreen();else if(v&&v.webkitEnterFullscreen)v.webkitEnterFullscreen()}catch(e){}};
 $('clearBtn').onclick=()=>{if(screenStream)stopShare();clearStage(true)};
 $('tapSound').onclick=()=>{[$('screenV'),$('rv')].forEach(v=>{v.muted=false;v.play().catch(()=>{})});$('tapSound').classList.add('hide')};
 function playSafe(v){v.play().catch(()=>{$('tapSound').classList.remove('hide')})}
+
 // ---------- search ----------
-$('searchForm').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank')};
+const isUrl=s=>/^https?:\/\//i.test(s)||/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(s);
+const fixUrl=s=>/^https?:\/\//i.test(s)?s:'https://'+s;
+function openForShare(u){
+  window.open(fixUrl(u),'_blank');
+  sys('Сайт открыт в новой вкладке. Включи там фильм, вернись сюда и нажми «Показать вкладку с фильмом» — выбери ту вкладку и галочку «Поделиться звуком».');
+  $('empty').innerHTML='<div><b>Шаг 2</b>Включи фильм в новой вкладке, вернись сюда и нажми красную кнопку «Показать вкладку с фильмом» внизу.</div>';
+  if(canShare)$('shareBtn').classList.add('pulse');
+}
+$('searchForm').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;
+  if(isUrl(q)){if(ytId(q)){loadMedia(q,true,0,true)}else openForShare(q);$('q').value='';return}
+  window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank');
+  sys('Google открыт в новой вкладке. Найди фильм, включи его, потом вернись и нажми «Показать вкладку с фильмом».');
+  if(canShare)$('shareBtn').classList.add('pulse')};
 $('ytSearch').onclick=()=>{const q=$('q').value.trim();window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q||'фильм'),'_blank')};
+
 // ---------- screen share ----------
 const canShare=!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia);
 if(!canShare){$('shareBtn').disabled=true;$('shareBtn').textContent='Показ экрана — с компьютера';$('shareHint').textContent='С телефона можно смотреть показанный экран, а показывать фильм — с ноутбука в Chrome. Ссылки YouTube и .mp4 работают везде.'}
 $('shareBtn').onclick=async()=>{
-if(screenStream){stopShare();return}
-try{
-screenStream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30,width:{ideal:1920}},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},preferCurrentTab:false,selfBrowserSurface:'exclude',systemAudio:'include',surfaceSwitching:'include'});
-}catch(e){return}
-if(!screenStream.getAudioTracks().length)sys('Внимание: звук не захвачен. Выбери «Вкладка Chrome» и включи «Поделиться звуком».');
-screenStream.getVideoTracks()[0].onended=stopShare;
-showScreen(screenStream,true);
-$('shareBtn').classList.add('live');$('shareBtn').textContent='Остановить показ';
-callScreen();
+  if(screenStream){stopShare();return}
+  try{
+    screenStream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30,width:{ideal:1920}},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},preferCurrentTab:false,selfBrowserSurface:'exclude',systemAudio:'include',surfaceSwitching:'include'});
+  }catch(e){return}
+  if(!screenStream.getAudioTracks().length)sys('Внимание: звук не захвачен. Выбери «Вкладка Chrome» и включи «Поделиться звуком».');
+  screenStream.getVideoTracks()[0].onended=stopShare;
+  showScreen(screenStream,true);
+  $('shareBtn').classList.remove('pulse');$('shareBtn').classList.add('live');$('shareBtn').textContent='Остановить показ';
+  callScreen();
 };
 function callScreen(){if(!conn||!conn.open||!screenStream)return;if(screenCall)try{screenCall.close()}catch(e){}screenCall=peer.call(remoteId,screenStream,{metadata:{kind:'screen'}})}
 function stopShare(){
-if(!screenStream)return;screenStream.getTracks().forEach(t=>t.stop());screenStream=null;
-try{screenCall&&screenCall.close()}catch(e){}screenCall=null;send({t:'stopshare'});
-$('shareBtn').classList.remove('live');$('shareBtn').textContent='Показать вкладку с фильмом';
-if(mode==='screen')clearStage(false);
+  if(!screenStream)return;screenStream.getTracks().forEach(t=>t.stop());screenStream=null;
+  try{screenCall&&screenCall.close()}catch(e){}screenCall=null;send({t:'stopshare'});
+  $('shareBtn').classList.remove('live');$('shareBtn').textContent='Показать вкладку с фильмом';
+  if(mode==='screen')clearStage(false);
 }
 function showScreen(s,local){
-hideAll();mode='screen';cur=null;const v=$('screenV');v.classList.remove('hide');v.muted=local;v.srcObject=s;playSafe(v);
-if(!local)sys(partner+' показывает фильм');
+  hideAll();mode='screen';cur=null;const v=$('screenV');v.classList.remove('hide');v.muted=local;v.srcObject=s;playSafe(v);
+  if(!local)sys(partner+' показывает фильм');
 }
+
 // ---------- synced YouTube / mp4 ----------
 function ytId(u){const m=String(u).match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);return m?m[1]:null}
 $('linkForm').onsubmit=e=>{e.preventDefault();const v=$('link').value.trim();if(!v)return;
-if(!ytId(v)&&!/^https?:\/\//i.test(v)){sys('Нужна ссылка на YouTube или прямая ссылка на видеофайл');return}
-if(screenStream)stopShare();loadMedia(v,true,0,true);$('link').value=''};
+  $('link').value='';
+  if(!ytId(v)&&!/\.(mp4|webm|mov|m4v|ogg)(\?|#|$)/i.test(v)){openForShare(v);return}
+  if(screenStream)stopShare();loadMedia(fixUrl(v),true,0,true)};
 function loadYT(){if(ytReady)return ytReady;ytReady=new Promise(r=>{window.onYouTubeIframeAPIReady=r;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s)});return ytReady}
 async function loadMedia(src,broadcast,time,playing){
-if(broadcast)send({t:'load',src,time:0,playing:true});
-hideAll();cur=src;const id=ytId(src);
-if(id){
-mode='yt';$('ytBox').classList.remove('hide');await loadYT();
-if(ytPlayer){ytPlayer.loadVideoById({videoId:id,startSeconds:time||0});if(!playing)setTimeout(()=>ytPlayer.pauseVideo(),600)}
-else ytPlayer=new YT.Player('yt',{videoId:id,playerVars:{playsinline:1,start:Math.floor(time||0),autoplay:playing?1:0,rel:0},events:{onStateChange:ytState}});
-}else{
-mode='file';const v=$('fileV');v.classList.remove('hide');v.src=src;v.currentTime=time||0;if(playing)playSafe(v);
-}
-sys(broadcast?'Ты включил(а) видео':partner+' включил(а) видео');
+  if(broadcast)send({t:'load',src,time:0,playing:true});
+  hideAll();cur=src;const id=ytId(src);
+  if(id){
+    mode='yt';$('ytBox').classList.remove('hide');await loadYT();
+    if(ytPlayer){ytPlayer.loadVideoById({videoId:id,startSeconds:time||0});if(!playing)setTimeout(()=>ytPlayer.pauseVideo(),600)}
+    else ytPlayer=new YT.Player('yt',{videoId:id,playerVars:{playsinline:1,start:Math.floor(time||0),autoplay:playing?1:0,rel:0},events:{onStateChange:ytState}});
+  }else{
+    mode='file';const v=$('fileV');v.classList.remove('hide');v.src=src;v.currentTime=time||0;if(playing)playSafe(v);
+  }
+  sys(broadcast?'Ты включил(а) видео':partner+' включил(а) видео');
 }
 function ytState(e){if(Date.now()<quiet)return;if(e.data===1)send({t:'play',time:ytPlayer.getCurrentTime()});else if(e.data===2)send({t:'pause',time:ytPlayer.getCurrentTime()})}
 const fv=$('fileV');
@@ -282,9 +310,9 @@ fv.addEventListener('play',()=>{if(Date.now()>quiet)send({t:'play',time:fv.curre
 fv.addEventListener('pause',()=>{if(Date.now()>quiet)send({t:'pause',time:fv.currentTime})});
 fv.addEventListener('seeked',()=>{if(Date.now()>quiet)send({t:fv.paused?'pause':'play',time:fv.currentTime})});
 function applyRemote(m){
-quiet=Date.now()+900;
-if(mode==='yt'&&ytPlayer&&ytPlayer.seekTo){if(Math.abs(ytPlayer.getCurrentTime()-m.time)>1.5)ytPlayer.seekTo(m.time,true);m.t==='play'?ytPlayer.playVideo():ytPlayer.pauseVideo()}
-else if(mode==='file'){if(Math.abs(fv.currentTime-m.time)>1.5)fv.currentTime=m.time;m.t==='play'?playSafe(fv):fv.pause()}
+  quiet=Date.now()+900;
+  if(mode==='yt'&&ytPlayer&&ytPlayer.seekTo){if(Math.abs(ytPlayer.getCurrentTime()-m.time)>1.5)ytPlayer.seekTo(m.time,true);m.t==='play'?ytPlayer.playVideo():ytPlayer.pauseVideo()}
+  else if(mode==='file'){if(Math.abs(fv.currentTime-m.time)>1.5)fv.currentTime=m.time;m.t==='play'?playSafe(fv):fv.pause()}
 }
 function curTime(){return mode==='yt'&&ytPlayer&&ytPlayer.getCurrentTime?ytPlayer.getCurrentTime():mode==='file'?fv.currentTime:0}
 function isPlaying(){return mode==='yt'&&ytPlayer&&ytPlayer.getPlayerState?ytPlayer.getPlayerState()===1:mode==='file'?!fv.paused:false}
